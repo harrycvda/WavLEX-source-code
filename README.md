@@ -62,24 +62,21 @@ Main columns (see the paper for full definitions):
 
 | Column | Description |
 |---|---|
-| `region_id` | Source number, in wavdetect order |
+| `source_id` | Source number, in wavdetect order |
+| `likelihood` | Maximum Likelihood Estimate from comparing source and background model, higher is more significant |
+| `source_classification` | `True` (likelihood > 10), `Marginal` (> 2.5), `Unlikely`, `Too Faint` (fewer counts than the larger of 2.5 and the expected background counts in the region), or `nan` |
 | `Wav_RA`, `Wav_DEC` | wavdetect position (deg) |
-| `MLE_RA`, `MLE_DEC` | Position from the PSF fit (deg) |
-| `Centroid_RA`, `Centroid_DEC` | Centroid of the counts in the fitted region (deg) |
 | `Wav_2sigma_RA`, `Wav_2sigma_DEC` | wavdetect 2σ position errors (arcsec) |
-| `Centroid_95_semimajor`, `Centroid_95_semiminor`, `Centroid_95_PA` | 95% error ellipse of the centroid (arcsec, arcsec, deg east of north) |
-| `Centroid_N_events` | Events in the fitted region |
+| `Centroid_RA`, `Centroid_DEC` | Centroid of the counts in the fitted region (deg) |
+| `Centroid_2sigma_RA`, `Centroid_2sigma_DEC` | 2σ centroid errors along RA (east) and Dec (north), from the PSF width and the number of events in the region (arcsec) |
 | `theta` | Off-axis angle (arcmin) |
 | `region_counts`, `region_pixels/psf_size` | Counts and pixels in the fitted region |
+| `mean_region_exposure` | Mean exposure in the fitted region |
 | `bkg_count_density` | Background counts per pixel in the annulus around the source |
-| `mean_region_exposure`, `normalised_exposure` | Mean exposure in the region, and relative to the image mean |
-| `count_threshold` | Sources with fewer counts than this are classed `Too Faint` |
-| `likelihood` | Maximum Likelihood Estimate from comparing source and background model, higher is more significant |
-| `source_classification` | `True` (likelihood &geq; 10), `Marginal` (&geq; 2.5), `Unlikely`, `Too Faint`, or `nan` |
 | `nh1`, `nh2` | Galactic HI and H₂ column densities (cm⁻²), NaN without `nh_lookup.py` |
 | `photon_flux`, `photon_flux_2sig_minus`, `photon_flux_2sig_plus` | Photon flux and 2σ lower/upper errors (photons cm⁻² s⁻¹) |
 
-Besides the csv, WavLEX keeps the download, the `chandra_repro` and `merge_obs` products, the final fit region of each source and the background map. All other intermediate files are deleted when an ObsID finishes.
+Besides the csv, WavLEX keeps the download, the `chandra_repro` and `merge_obs` products, the final fit region of each source (`repro/psf_fit_regions`), the source-mask and background regions (`repro/psf_bkg_regions`, including `all_psf_regions.reg`) and the background map. All other intermediate files are deleted when an ObsID finishes.
 
 ## Optional: nH lookup
 
