@@ -12,7 +12,7 @@ processes = []
 
 for i in range(1, N_WORKERS + 1):
     p = subprocess.Popen(
-        ["python", "wavlex_v1.py", str(i)]
+        ["python", "wavlex_v1.1.py", str(i)]
     )
     processes.append(p)
 
