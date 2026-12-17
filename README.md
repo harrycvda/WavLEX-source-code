@@ -67,8 +67,7 @@ Main columns (see the paper for full definitions):
 | `source_classification` | `True` (likelihood > 10), `Marginal` (> 2.5), `Unlikely`, `Too Faint` (fewer counts than the larger of 2.5 and the expected background counts in the region), or `nan` |
 | `Wav_RA`, `Wav_DEC` | wavdetect position (deg) |
 | `Wav_2sigma_RA`, `Wav_2sigma_DEC` | wavdetect 2σ position errors (arcsec) |
-| `Centroid_RA`, `Centroid_DEC` | Centroid of the counts in the fitted region (deg) |
-| `Centroid_95_semimajor`, `Centroid_95_semiminor`, `Centroid_95_PA` | 95% error ellipse of the centroid, from the PSF width and the number of events in the region (arcsec, arcsec, deg east of north) |
+| `Centroid_2sigma_RA`, `Centroid_2sigma_DEC` | 2σ centroid errors along RA (east) and Dec (north), from the PSF width and the number of events in the region (arcsec) |
 | `theta` | Off-axis angle (arcmin) |
 | `region_counts`, `region_pixels/psf_size` | Counts and pixels in the fitted region |
 | `mean_region_exposure` | Mean exposure in the fitted region |
